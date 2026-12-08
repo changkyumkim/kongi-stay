@@ -211,6 +211,7 @@ def build_page(hotels, ag, stamp):
 <meta name="description" content="호텔마다 다른 반려견 체중·체고 기준을 우리 아이 크기로 갈라서 보여드립니다. 추가요금과 보증금까지 한눈에 비교하세요.">
 <meta property="og:title" content="우리 아이가 갈 수 있는 호텔">
 <meta property="og:description" content="우리 아이 크기를 넣으면 갈 수 있는 곳만 보여드려요.">
+<meta name="naver-site-verification" content="7bd89d186a0da12742775c8aa2707ae24a975a8f" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{{
