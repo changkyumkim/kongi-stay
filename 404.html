@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>페이지를 찾을 수 없어요 — 콩이스테이</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#F4F2EC; --card:#FFFFFF; --ink:#1C2321; --muted:#6E736F;
+  --line:#DFDCD2; --sage:#3D6B5C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+  line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  padding:28px 22px 26px;
+}
+.code{font-size:13px;font-weight:700;color:var(--sage)}
+h1{font-size:clamp(22px,5vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.3;margin-top:6px}
+p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.cta{
+  display:inline-block;margin-top:20px;font-size:13.5px;font-weight:700;
+  padding:10px 20px;border:1.5px solid var(--ink);border-radius:3px;
+  color:var(--ink);text-decoration:none;
+}
+.cta:hover{background:var(--ink);color:var(--card)}
+.cta:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#16181A; --card:#1F2225; --ink:#E9E7E1; --muted:#9CA29E;
+    --line:#343A3C; --sage:#84C0A8;
+  }
+  .cta:hover{color:#16181A}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="panel">
+    <p class="code">404</p>
+    <h1>페이지를 찾을 수 없어요</h1>
+    <p>주소가 바뀌었거나 없어진 페이지입니다. 첫 화면에서 다시 찾아봐 주세요.</p>
+    <a class="cta" href="/">첫 화면으로 가기</a>
+  </main>
+</div>
+</body>
+</html>

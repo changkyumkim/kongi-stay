@@ -197,10 +197,42 @@ def card(h, ag):
 </article>"""
 
 
+# ── 검색엔진용 구조화 데이터 ──────────────────────────
+SITE_URL = "https://stay.pposi.kr/"
+
+
+def json_ld(obj):
+    """<script type="application/ld+json"> 한 덩어리. '</' 는 스크립트가 끊기지 않게 막는다."""
+    s = json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{s}</script>'
+
+
+def structured_data(hotels):
+    site = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "콩이스테이",
+        "url": SITE_URL,
+    }
+    items = []
+    for i, h in enumerate(hotels, 1):
+        item = {"@type": "ListItem", "position": i, "name": h.get("name") or ""}
+        if h.get("agoda_hid"):
+            item["url"] = f'{SITE_URL}#h{h["agoda_hid"]}'
+        items.append(item)
+    lst = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": items,
+    }
+    return json_ld(site) + "\n" + json_ld(lst)
+
+
 # ── 페이지 ────────────────────────────────────────────
 def build_page(hotels, ag, stamp):
     cards = "\n".join(card(h, ag) for h in hotels)
     n = len(hotels)
+    ld = structured_data(hotels)
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -212,6 +244,9 @@ def build_page(hotels, ag, stamp):
 <meta property="og:title" content="우리 아이가 갈 수 있는 호텔">
 <meta property="og:description" content="우리 아이 크기를 넣으면 갈 수 있는 곳만 보여드려요.">
 <meta name="naver-site-verification" content="7bd89d186a0da12742775c8aa2707ae24a975a8f" />
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://stay.pposi.kr/">
+{ld}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{{
