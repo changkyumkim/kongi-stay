@@ -314,7 +314,23 @@
       "note": "동반 요금이 객실 등급마다 다릅니다. 그린·오렌지·빌라동(스탠다드, 스위트, 로얄, 로얄 스위트)은 1박당 30,000원이고, 블루동 스카이 계열은 1박당 60,000원입니다.\n\n한 마리만 됩니다. 사전 예약이 필수라 그냥 가면 입실이 안 됩니다 (1577-0069 #1).\n\n반려견 유모차는 18kg 이하만 빌릴 수 있습니다. 이건 대여 조건이고 입실 제한은 아닙니다. 스카이 계열은 무료, 나머지는 1박당 20,000원입니다. 전 객실 금연입니다.",
       "source_url": "https://phoenixhnr.co.kr/static/pyeongchang/room/pet-room",
       "checked_on": "2026-09-04",
-      "photos": [],
+      "photos": [
+        {
+          "src": "img/phoenix-pyeongchang/1.jpg",
+          "alt": "스키 슬로프가 보이는 눈길을 리드줄 하고 걷는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/phoenix-pyeongchang/2.jpg",
+          "alt": "눈 산책 뒤 수건에 폭 싸여 털을 말리는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/phoenix-pyeongchang/3.jpg",
+          "alt": "설경이 보이는 객실에서 반려견 쿠션 위에 엎드려 쉬는 콩이",
+          "credit": "AI로 만든 그림"
+        }
+      ],
       "pros": [
         "크기 제한이 없어요",
         "반려동물 시설이 세 곳 있어요",
