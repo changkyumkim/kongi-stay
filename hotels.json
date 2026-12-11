@@ -396,7 +396,23 @@
       "note": "30kg 이하이면서 길들여진 아이만 입실할 수 있습니다. 강아지만 되고 다른 반려동물은 안 됩니다.\n\n객실당 기본 한 마리이고 최대 두 마리까지 되는데, 두 마리째는 30,000원이 붙습니다. 빌라 스위트는 기본 두 마리입니다.\n\n법적 맹견과 공격성이 강한 아이는 입마개를 해야 하고, 안 하면 부대시설 이용이 막힐 수 있습니다. 호텔 안에서 이동할 때는 케이지나 유모차가 필요합니다. 조식 레스토랑 하늘정원은 동반 입장이 안 돼서 보호자가 교대로 이용해야 합니다. 전 객실 금연입니다.",
       "source_url": "https://www.pyeongchangramadahotel.com/view/viewLink.do?page=homepage/KOR/accommodation/pet_stndb",
       "checked_on": "2026-09-04",
-      "photos": [],
+      "photos": [
+        {
+          "src": "img/ramada-pyeongchang/1.jpg",
+          "alt": "첫눈 내리는 저녁 호텔 앞 산책길에서 눈송이를 올려다보는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/ramada-pyeongchang/2.jpg",
+          "alt": "펫 드라이룸에서 드라이기 바람에 털을 말리는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/ramada-pyeongchang/3.jpg",
+          "alt": "복층 객실 거실의 펫 방석 위에서 기지개를 켜는 콩이",
+          "credit": "AI로 만든 그림"
+        }
+      ],
       "pros": [
         "30kg까지 돼요",
         "한 마리는 추가 요금이 없어요",
