@@ -298,6 +298,20 @@ def card(h):
 </article>"""
 
 
+OG_HOME_IMAGE = "img/maison-glad-jeju/1.jpg"  # 첫 화면 링크 미리보기 그림
+
+
+def og_image(photos, src=None):
+    """링크 미리보기 그림. 그림이 없으면 작은 카드로."""
+    src = src or (photos[0]["src"] if photos else None)
+    if not src:
+        return '<meta name="twitter:card" content="summary">'
+    return (f'<meta property="og:image" content="{SITE_URL}{e(src)}">\n'
+            '<meta property="og:image:width" content="1448">\n'
+            '<meta property="og:image:height" content="1086">\n'
+            '<meta name="twitter:card" content="summary_large_image">')
+
+
 def build_index(hotels, stamp):
     cards = "\n".join(card(h) for h in hotels)
     n = len(hotels)
@@ -310,16 +324,20 @@ def build_index(hotels, stamp):
             {"@type": "ListItem", "position": i, "name": h["name"],
              "url": f'{SITE_URL}hotels/{h["slug"]}/'}
             for i, h in enumerate(hotels, 1)]})
+    home_img = OG_HOME_IMAGE if os.path.exists(os.path.join(HERE, OG_HOME_IMAGE)) else None
+    og_img = og_image([], home_img)
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 {HEAD_COMMON}
 <title>우리 아이가 갈 수 있는 호텔 — 콩이스테이</title>
 <meta name="description" content="호텔마다 다른 반려견 체중·체고 기준을 우리 아이 크기로 갈라서 보여드립니다. 숙소마다 규정과 장단점을 정리했어요.">
-<meta property="og:title" content="우리 아이가 갈 수 있는 호텔">
+<meta property="og:site_name" content="콩이스테이">
+<meta property="og:title" content="콩이스테이 | 우리 아이가 갈 수 있는 반려견 동반 호텔">
 <meta property="og:description" content="우리 아이 크기를 넣으면 갈 수 있는 곳만 보여드려요.">
+<meta property="og:url" content="{SITE_URL}">
+{og_img}
 <meta name="naver-site-verification" content="7bd89d186a0da12742775c8aa2707ae24a975a8f" />
-<meta name="twitter:card" content="summary">
 <link rel="canonical" href="{SITE_URL}">
 {ld}
 <style>{CSS}</style>
@@ -487,8 +505,11 @@ def detail(h, stamp):
 {HEAD_COMMON}
 <title>{e(name)} 반려견 동반 규정과 장단점 — 콩이스테이</title>
 <meta name="description" content="{e(desc)}">
-<meta property="og:title" content="{e(name)} 반려견 동반 규정">
+<meta property="og:site_name" content="콩이스테이">
+<meta property="og:title" content="{e(name)} 반려견 동반 규정 | 콩이스테이">
 <meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE_URL}hotels/{slug}/">
+{og_image(h.get("photos") or [])}
 <link rel="canonical" href="{SITE_URL}hotels/{slug}/">
 {ld}
 <style>{CSS}</style>
