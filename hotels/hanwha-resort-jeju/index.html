@@ -54,9 +54,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .hotel h2 a::after{content:"";position:absolute;inset:0}
 .hotel h2 a:focus-visible{outline:none}
 .hotel:focus-within{outline:2px solid var(--sage);outline-offset:2px}
-.thumb{width:100%;height:200px;object-fit:cover;display:block;background:var(--line)}
+.thumb{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
 .ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#E6E3DA,#D8D5CA);color:var(--muted);font-size:13px;font-weight:600}
-.thumb.ph{height:110px}
+.thumb.ph{aspect-ratio:auto;height:110px}
 .body{padding:20px 22px 22px}
 .verdict{font-size:12.5px;font-weight:700;margin-bottom:9px;min-height:1em}
 .verdict.ok{color:var(--sage)}
@@ -87,19 +87,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 /* 상세 페이지 */
 .back{display:inline-block;font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;margin-bottom:18px}
 .back:hover{color:var(--ink)}
-.gallery{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:4px;margin-bottom:18px}
-.gallery figure{flex:0 0 100%;scroll-snap-align:start;position:relative}
-.gallery img{width:100%;height:340px;object-fit:cover;display:block;border-radius:4px;background:var(--line)}
-.gallery figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:3px}
-.galwrap{position:relative;margin-bottom:18px}
-.galwrap .gallery{margin-bottom:0}
-.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1C2321;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.gbtn.prev{left:10px}.gbtn.next{right:10px}
-.gbtn:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
-.gcount{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:10px}
-.gallery{scrollbar-width:none}.gallery::-webkit-scrollbar{display:none}
-.gallery.ph{height:180px;border:1px dashed var(--line);flex-direction:column;gap:4px}
-.gallery.ph small{font-weight:500;font-size:12px}
+.pic{position:relative;margin:14px 0}
+.pic:first-of-type{margin-top:0}
+.pic img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px;background:var(--line)}
+.pic figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:3px}
+.pic.ph{height:180px;border:1px dashed var(--line);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:13px;font-weight:600;background:linear-gradient(135deg,#E6E3DA,#D8D5CA)}
+.pic.ph small{font-weight:500;font-size:12px}
+.title{margin-top:18px}
 .title h1{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
 .mine{margin-top:14px;padding:12px 14px;border-radius:4px;font-size:14px;font-weight:700;background:var(--sage-lt);color:var(--sage)}
 .mine.no{background:var(--warn-lt);color:var(--warn)}
@@ -134,8 +128,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 }
 @media(max-width:520px){
   .facts,.pc{grid-template-columns:1fr}
-  .thumb{height:150px}
-  .gallery img{height:240px}
   .head h1{font-size:clamp(22px,6.5vw,26px);letter-spacing:-.045em}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -145,7 +137,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div class="wrap">
 <a class="back" href="../../">← 숙소 목록으로</a>
 
-<div class="gallery ph">사진 준비 중<small>호텔에 사용 허락을 받은 사진을 올릴 예정이에요</small></div>
+<div class="pic ph">사진 준비 중<small>호텔에 사용 허락을 받은 사진을 올릴 예정이에요</small></div>
 
 <header class="title" id="me" data-w="10" data-h="40" data-free="">
   <p class="where">제주 서귀포시</p>
@@ -161,6 +153,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <div class="bad"><h3>아쉬운 점</h3><ul><li>10kg 미만·체고 40cm 이하를 둘 다 맞춰야 해요</li><li>전용 객실이 10실뿐이에요</li><li>중성화와 동물등록이 필수예요</li></ul></div>
   </div>
 </section>
+
 <section class="sec">
   <h2>반려견 규정</h2>
   <div class="facts">
@@ -176,11 +169,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <p class="note">멍패커룸에만 반려견이 들어갈 수 있고, 다른 객실은 전부 불가입니다. 체중 10kg 미만과 체고 40cm 이하를 둘 다 만족해야 합니다.</p><p class="note">2년 이내 종합백신과 광견병 접종이 끝나야 하고, 체크인 때 접종증명서 제출과 이용동의서 작성이 필요합니다. 중성화와 동물등록도 되어 있어야 합니다.</p><p class="note">공용공간은 유모차나 이동장에 넣어 바닥에 내려놓지 않는 범위에서만 되고, 외부 산책로에서는 1.2m 리드줄이 필요합니다.</p>
 </section>
 
+
 <section class="sec">
   <h2>객실과 시설</h2>
   <p class="lbl">준비된 용품</p><p class="extra">펫 전용 침대, 전용 수건, 일회용 식기, 계단 슬라이드, 클리너 테이프, 탈취제, 배변패드 5매 (유모차 대여 1회 10,000원)</p>
   <p class="lbl">객실·시설</p><p class="extra">멍패커룸 전용 객실 10실 (디럭스 9 · 스위트 1). 타일 바닥, 높은 콘센트</p>
 </section>
+
 
 <section class="sec">
   <h2>예약 전에</h2>
@@ -216,23 +211,6 @@ function saveDog(w, h){
   try{ localStorage.setItem("kongi-dog", JSON.stringify({w, h})); }catch(_){}
 }
 
-{
-  const g = document.querySelector(".gallery:not(.ph)");
-  const cnt = document.getElementById("gcount");
-  if(g && cnt){
-    const n = g.children.length;
-    const at = () => Math.round(g.scrollLeft / g.clientWidth);
-    const go = i => g.scrollTo({left: Math.max(0, Math.min(n-1, i)) * g.clientWidth, behavior: "smooth"});
-    document.querySelector(".gbtn.prev").addEventListener("click", () => go(at()-1));
-    document.querySelector(".gbtn.next").addEventListener("click", () => go(at()+1));
-    g.addEventListener("scroll", () => { cnt.textContent = (at()+1) + " / " + n; }, {passive: true});
-    g.tabIndex = 0;
-    g.addEventListener("keydown", ev => {
-      if(ev.key === "ArrowLeft") go(at()-1);
-      if(ev.key === "ArrowRight") go(at()+1);
-    });
-  }
-}
 const dog = loadDog();
 const box = document.getElementById("mine");
 if(dog){
