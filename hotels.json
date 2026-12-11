@@ -542,7 +542,23 @@
       "note": "객실에 따라 1~2마리 기본 · 추가 1마리 30,000원 · 2년 이내 광견병+종합백신 증명서 필수 · 중성화 안 된 경우 매너벨트 착용 · 법적 맹견 불가",
       "source_url": "https://www.sonohotelsresorts.com/calm_gj/pet",
       "checked_on": "2026-09-10",
-      "photos": [],
+      "photos": [
+        {
+          "src": "img/sonocalm-geoje/1.jpg",
+          "alt": "비 그친 정원 산책로에서 리드줄을 하고 수국 냄새를 맡는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/sonocalm-geoje/2.jpg",
+          "alt": "빗방울 맺힌 객실 창가 담요 위에서 수국 정원을 바라보는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/sonocalm-geoje/3.jpg",
+          "alt": "객실에 펼쳐 둔 여행 가방 냄새를 맡는 콩이",
+          "credit": "AI로 만든 그림"
+        }
+      ],
       "pros": [
         "15kg까지 돼요",
         "중성화가 안 됐어도 매너벨트로 들어가요"
