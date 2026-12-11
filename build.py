@@ -131,6 +131,7 @@ body{
 a{color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:40px 20px 72px}
 .head{margin-bottom:30px}
+.head .brand{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--accent,var(--muted));margin:0 0 6px}
 .head h1{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
 .head p{color:var(--muted);font-size:14.5px;margin-top:10px;max-width:52ch}
 
@@ -318,7 +319,7 @@ def build_index(hotels, stamp):
     old = {str(h["old_id"]): page_link(f'hotels/{h["slug"]}/')
            for h in hotels if h.get("old_id")}
     ld = json_ld({"@context": "https://schema.org", "@type": "WebSite",
-                  "name": "콩이스테이", "url": SITE_URL}) + "\n" + json_ld({
+                  "name": "뽀시로그 스테이", "url": SITE_URL}) + "\n" + json_ld({
         "@context": "https://schema.org", "@type": "ItemList",
         "itemListElement": [
             {"@type": "ListItem", "position": i, "name": h["name"],
@@ -330,10 +331,10 @@ def build_index(hotels, stamp):
 <html lang="ko">
 <head>
 {HEAD_COMMON}
-<title>우리 아이가 갈 수 있는 호텔 — 콩이스테이</title>
+<title>우리 아이가 갈 수 있는 호텔 — 뽀시로그 스테이</title>
 <meta name="description" content="호텔마다 다른 반려견 체중·체고 기준을 우리 아이 크기로 갈라서 보여드립니다. 숙소마다 규정과 장단점을 정리했어요.">
-<meta property="og:site_name" content="콩이스테이">
-<meta property="og:title" content="콩이스테이 | 우리 아이가 갈 수 있는 반려견 동반 호텔">
+<meta property="og:site_name" content="뽀시로그 스테이">
+<meta property="og:title" content="뽀시로그 스테이 | 우리 아이가 갈 수 있는 반려견 동반 호텔">
 <meta property="og:description" content="우리 아이 크기를 넣으면 갈 수 있는 곳만 보여드려요.">
 <meta property="og:url" content="{SITE_URL}">
 {og_img}
@@ -346,6 +347,7 @@ def build_index(hotels, stamp):
 <div class="wrap">
 
 <header class="head">
+  <p class="brand">뽀시로그 스테이</p>
   <h1>우리 아이가 갈 수 있는 호텔</h1>
   <p>호텔마다 받아주는 강아지 크기가 다릅니다. 우리 아이 몸무게와 키를 넣으면 갈 수 있는 곳을 위로 올려 드려요. 숙소를 누르면 규정과 장단점을 자세히 볼 수 있어요.</p>
 </header>
@@ -503,10 +505,10 @@ def detail(h, stamp):
 <html lang="ko">
 <head>
 {HEAD_COMMON}
-<title>{e(name)} 반려견 동반 규정과 장단점 — 콩이스테이</title>
+<title>{e(name)} 반려견 동반 규정과 장단점 — 뽀시로그 스테이</title>
 <meta name="description" content="{e(desc)}">
-<meta property="og:site_name" content="콩이스테이">
-<meta property="og:title" content="{e(name)} 반려견 동반 규정 | 콩이스테이">
+<meta property="og:site_name" content="뽀시로그 스테이">
+<meta property="og:title" content="{e(name)} 반려견 동반 규정 | 뽀시로그 스테이">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE_URL}hotels/{slug}/">
 {og_image(h.get("photos") or [])}
@@ -516,7 +518,7 @@ def detail(h, stamp):
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="{e(back)}">← 숙소 목록으로</a>
+<a class="back" href="{e(back)}">← 뽀시로그 스테이 숙소 목록</a>
 
 {gal}
 
