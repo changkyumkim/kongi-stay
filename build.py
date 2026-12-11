@@ -101,8 +101,17 @@ def data_wh(h):
             f'data-h="{ht if ht is not None else ""}"')
 
 
-def photos(h):
-    return [p for p in (h.get("photos") or []) if p.get("src")]
+def photos(h, base=""):
+    """base: 페이지에서 사이트 맨 위까지의 상대 경로 ("" 또는 "../../")"""
+    out = []
+    for p in (h.get("photos") or []):
+        src = p.get("src")
+        if not src:
+            continue
+        if not src.startswith(("http://", "https://")):
+            src = base + src.lstrip("/")
+        out.append({**p, "src": src})
+    return out
 
 
 # ── 공통 모양 ─────────────────────────────────────────
@@ -182,10 +191,17 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 /* 상세 페이지 */
 .back{display:inline-block;font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;margin-bottom:18px}
 .back:hover{color:var(--ink)}
-.gallery{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:4px;margin-bottom:18px}
+.gallery{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:4px;margin-bottom:18px}
 .gallery figure{flex:0 0 100%;scroll-snap-align:start;position:relative}
 .gallery img{width:100%;height:340px;object-fit:cover;display:block;border-radius:4px;background:var(--line)}
 .gallery figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:3px}
+.galwrap{position:relative;margin-bottom:18px}
+.galwrap .gallery{margin-bottom:0}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1C2321;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.gbtn.prev{left:10px}.gbtn.next{right:10px}
+.gbtn:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.gcount{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:10px}
+.gallery{scrollbar-width:none}.gallery::-webkit-scrollbar{display:none}
 .gallery.ph{height:180px;border:1px dashed var(--line);flex-direction:column;gap:4px}
 .gallery.ph small{font-weight:500;font-size:12px}
 .title h1{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
@@ -422,13 +438,18 @@ def detail(h, stamp):
     name = h.get("name") or ""
     f = facts(h)
     back = page_link("../../")
-    ph = photos(h)
+    ph = photos(h, "../../")
     if ph:
         gal = '<div class="gallery">' + "".join(
             f'<figure><img src="{e(p["src"])}" alt="{e(p.get("alt") or name + " 사진")}" '
             f'loading="{"eager" if i == 0 else "lazy"}">'
             + (f'<figcaption>{e(p["credit"])}</figcaption>' if p.get("credit") else "")
             + '</figure>' for i, p in enumerate(ph)) + '</div>'
+        if len(ph) > 1:
+            gal = ('<div class="galwrap">' + gal +
+                   '<button class="gbtn prev" type="button" aria-label="이전 그림">‹</button>'
+                   '<button class="gbtn next" type="button" aria-label="다음 그림">›</button>'
+                   f'<span class="gcount" id="gcount">1 / {len(ph)}</span></div>')
     else:
         gal = ('<div class="gallery ph">사진 준비 중'
                '<small>호텔에 사용 허락을 받은 사진을 올릴 예정이에요</small></div>')
@@ -520,6 +541,23 @@ def detail(h, stamp):
 </div>
 <script>
 {JUDGE_JS}
+{{
+  const g = document.querySelector(".gallery:not(.ph)");
+  const cnt = document.getElementById("gcount");
+  if(g && cnt){{
+    const n = g.children.length;
+    const at = () => Math.round(g.scrollLeft / g.clientWidth);
+    const go = i => g.scrollTo({{left: Math.max(0, Math.min(n-1, i)) * g.clientWidth, behavior: "smooth"}});
+    document.querySelector(".gbtn.prev").addEventListener("click", () => go(at()-1));
+    document.querySelector(".gbtn.next").addEventListener("click", () => go(at()+1));
+    g.addEventListener("scroll", () => {{ cnt.textContent = (at()+1) + " / " + n; }}, {{passive: true}});
+    g.tabIndex = 0;
+    g.addEventListener("keydown", ev => {{
+      if(ev.key === "ArrowLeft") go(at()-1);
+      if(ev.key === "ArrowRight") go(at()+1);
+    }});
+  }}
+}}
 const dog = loadDog();
 const box = document.getElementById("mine");
 if(dog){{
