@@ -229,7 +229,23 @@
       "note": "15kg 미만 한 마리만 됩니다. 반려동물 객실은 전화로만 예약할 수 있습니다 (1577-0069 #1). 1년 이내 광견병 예방접종 기록을 반드시 가져가야 합니다. 전 객실 금연입니다.",
       "source_url": "https://phoenixhnr.co.kr/static/playcecamp/room/pet-room",
       "checked_on": "2026-09-03",
-      "photos": [],
+      "photos": [
+        {
+          "src": "img/playce-camp-jeju/1.jpg",
+          "alt": "억새가 핀 숙소 앞 산책길을 리드줄 하고 걷는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/playce-camp-jeju/2.jpg",
+          "alt": "객실에서 펫 계단을 밟고 침대 위로 올라가는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/playce-camp-jeju/3.jpg",
+          "alt": "창가 펫 쿠션 위에서 억새 들판을 바라보는 콩이",
+          "credit": "AI로 만든 그림"
+        }
+      ],
       "pros": [
         "15kg까지 돼요",
         "성산 쪽 일정에 좋아요"
