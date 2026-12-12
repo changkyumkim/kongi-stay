@@ -646,7 +646,23 @@
       "note": "디럭스 패밀리 · 패밀리 퀸트윈 · 슈페리어 스위트룸에서만 동반 가능 · 사전 문의 필수 · 광견병 접종 기록 필요 · 객실에 반려동물만 두고 외출 금지 · 매너벨트 착용",
       "source_url": "http://sunsethotel.co.kr/bbs/board.php?bo_table=tl_faq",
       "checked_on": "2026-09-10",
-      "photos": [],
+      "photos": [
+        {
+          "src": "img/sunset-haeundae/1.jpg",
+          "alt": "노을 진 가을 저녁 호텔 앞 단풍 가로수 길을 리드줄 하고 걷는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/sunset-haeundae/2.jpg",
+          "alt": "객실 소파 담요 위에 엎드려 창밖 노을을 바라보는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/sunset-haeundae/3.jpg",
+          "alt": "객실 러그에 엎드려 밥그릇을 바라보는 콩이",
+          "credit": "AI로 만든 그림"
+        }
+      ],
       "pros": [
         "해운대에서 패밀리·스위트 타입으로 갈 수 있어요"
       ],
