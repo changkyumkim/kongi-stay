@@ -478,7 +478,23 @@
       "source_url": null,
       "source_label": "예약 사이트에 호텔이 올린 안내",
       "checked_on": "2026-09-04",
-      "photos": [],
+      "photos": [
+        {
+          "src": "img/hotel-around-pyeongchang/1.jpg",
+          "alt": "초록 산이 보이는 호텔 앞 산책길을 리드줄 하고 걷는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/hotel-around-pyeongchang/2.jpg",
+          "alt": "객실 테라스 난간에 앞발을 올리고 초록 산과 뭉게구름을 바라보는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/hotel-around-pyeongchang/3.jpg",
+          "alt": "객실 반려견 침대에서 낮잠 자는 콩이와 옆에 놓인 밥그릇과 물그릇",
+          "credit": "AI로 만든 그림"
+        }
+      ],
       "pros": [
         "25kg까지 돼요",
         "76㎡ 테라스 스위트예요",
