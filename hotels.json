@@ -1020,6 +1020,57 @@
         "조식당에는 같이 못 가요",
         "놀이터는 없어요"
       ]
+    },
+    {
+      "slug": "st-the-suite-yangyang",
+      "name": "세인트 더 스위트 양양",
+      "region": "강원",
+      "city": "양양",
+      "old_id": null,
+      "max_weight_kg": null,
+      "max_height_cm": null,
+      "max_pets": null,
+      "extra_fee_krw": null,
+      "fee_unit": null,
+      "deposit_krw": null,
+      "vaccine_proof": null,
+      "common_area_ok": false,
+      "advance_days": null,
+      "breed_blocked": "법정 맹견은 보호자 법정 교육 이수와 책임보험 가입 필요 (예약 사이트 안내)",
+      "amenity": "방석, 강아지 계단, 펫 타월 2장, 배변판, 배변패드 2장, 배변봉투 2장, 식기, 샴푸",
+      "facility": "펫 객실 6종 (37~69㎡, 바다 전망 객실 포함) · 23층 루프탑 수영장은 펫모차나 케이지에 넣으면 같이 갈 수 있음",
+      "tip": "낙산해변 바로 앞 호텔이라 객실에서 바다가 보입니다.",
+      "note": "공식 안내에는 몸무게·마릿수·요금이 적혀 있지 않습니다. 예약 사이트들은 몸무게 제한 없음, 반려견 요금 무료, 마릿수 제한 없음(3마리 이상은 미리 연락)으로 안내하지만, 한 예약 사이트 안에서도 객실당 2마리로 적힌 곳이 있습니다. 예약 전에 호텔로 확인해 주세요.\n\n반려견은 펫 객실에만 들어갈 수 있고, 다른 객실에 데려가면 객실당 30만원을 내야 합니다. 중성화하지 않은 아이는 매너벨트나 위생팬티가 필요합니다.\n\n호텔 안에서는 유모차·케이지·목줄·가방으로 움직이고, 목줄은 2m 이내, 엘리베이터에서는 안거나 목줄을 짧게 잡아야 합니다. 23층 루프탑 수영장은 펫모차나 케이지에 넣은 채로만 같이 들어갈 수 있습니다.",
+      "source_url": "https://www.stthesuiteyy.co.kr/view/viewLink.do?page=homepage/KOR/accommodation/petSuiteTwin",
+      "source_label": "호텔 공식 펫 객실 안내",
+      "checked_on": "2026-12-13",
+      "photos": [
+        {
+          "src": "img/st-the-suite-yangyang/1.jpg",
+          "alt": "한여름 바닷가에서 파도를 피해 보호자와 함께 뛰는 콩이와 사진을 찍는 친구",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/st-the-suite-yangyang/2.jpg",
+          "alt": "루프톱 수영장 선베드 사이 반려견 유모차에 탄 콩이와 음료를 든 두 친구",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/st-the-suite-yangyang/3.jpg",
+          "alt": "바다가 보이는 밤 객실 방석 위에서 졸린 콩이 양옆으로 휴대폰 사진을 보는 두 친구",
+          "credit": "AI로 만든 그림"
+        }
+      ],
+      "pros": [
+        "낙산해변 바로 앞 바다 전망이에요",
+        "샴푸까지 용품이 다 있어요",
+        "루프탑 수영장에 펫모차로 같이 갈 수 있어요"
+      ],
+      "cons": [
+        "몸무게·요금 규정이 공식 안내에 없어요",
+        "마릿수 안내가 사이트마다 달라요",
+        "펫 객실 밖에 데려가면 30만원을 내야 해요"
+      ]
     }
   ]
 }
