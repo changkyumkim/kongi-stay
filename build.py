@@ -23,6 +23,10 @@ KST = timezone(timedelta(hours=9))
 SITE_URL = "https://stay.pposi.kr/"
 PREVIEW = "--preview" in sys.argv
 
+# 방문 신호: stay.pposi.kr 에서 열렸을 때만, 같은 창에서 한 번만 t.pposi.kr 로 보낸다 (본문·쿠키·직접 만든 헤더 없음).
+# f-string 이 아닌 보통 문자열이라 중괄호를 겹치지 않는다. 페이지마다 </body> 바로 앞에 {HIT_JS} 로 넣는다.
+HIT_JS = "<script>(function(){try{if(location.hostname!=='stay.pposi.kr')return;try{if(sessionStorage.getItem('ph'))return;sessionStorage.setItem('ph','1')}catch(e){}fetch('https://t.pposi.kr/api/hit/stay',{method:'POST',mode:'no-cors',keepalive:true,referrerPolicy:'strict-origin-when-cross-origin'}).catch(function(){})}catch(e){}})();</script>"
+
 
 def page_link(path):
     """폴더 주소. 미리 보기에서는 index.html 을 붙여 어디서 열어도 되게 한다."""
@@ -439,6 +443,7 @@ if(qw > 0) ws.value = Math.min(Math.max(qw, 1), 45); else if(saved) ws.value = s
 if(qh > 0) hs.value = Math.min(Math.max(qh, 10), 80); else if(saved) hs.value = saved.h;
 apply();
 </script>
+{HIT_JS}
 </body>
 </html>
 """
@@ -573,6 +578,7 @@ if(dog){{
   box.innerHTML = `우리 아이 ${{dog.w}}kg · ${{dog.h}}cm 기준: ${{r.text}} <a href="{e(back)}">크기 바꾸기</a>`;
 }}
 </script>
+{HIT_JS}
 </body>
 </html>
 """
