@@ -24,8 +24,15 @@ SITE_URL = "https://stay.pposi.kr/"
 PREVIEW = "--preview" in sys.argv
 
 # 방문 신호: stay.pposi.kr 에서 열렸을 때만, 같은 창에서 한 번만 t.pposi.kr 로 보낸다 (본문·쿠키·직접 만든 헤더 없음).
-# f-string 이 아닌 보통 문자열이라 중괄호를 겹치지 않는다. 페이지마다 </body> 바로 앞에 {HIT_JS} 로 넣는다.
-HIT_JS = "<script>(function(){try{if(location.hostname!=='stay.pposi.kr')return;try{if(sessionStorage.getItem('ph'))return;sessionStorage.setItem('ph','1')}catch(e){}fetch('https://t.pposi.kr/api/hit/stay',{method:'POST',mode:'no-cors',keepalive:true,referrerPolicy:'strict-origin-when-cross-origin'}).catch(function(){})}catch(e){}})();</script>"
+# f-string 이 아닌 보통 문자열이라 중괄호를 겹치지 않는다. 페이지마다 </body> 바로 앞에 {hit_js('home')} / {hit_js('hotel')} 로 넣는다.
+HIT_JS = "<script>(function(){try{if(location.hostname!=='stay.pposi.kr')return;try{if(sessionStorage.getItem('ph'))return;sessionStorage.setItem('ph','1')}catch(e){}var s='etc';try{s=(function(){var q=new URLSearchParams(location.search),u=(q.get('utm_source')||'').trim().toLowerCase();if(q.get('w')||u==='app')return'app';if(u){if(u==='naver')return'naver';if(u==='google')return'google';if(u==='instagram'||u==='insta')return'insta';if(u==='kakao')return'kakao';return'etc'}var a=navigator.userAgent||'';if(/KAKAOTALK/i.test(a))return'kakao';if(/Instagram/i.test(a))return'insta';if(/NAVER\\(inapp/i.test(a))return'naver';var r=document.referrer||'';if(!r)return'direct';var h=new URL(r).hostname.toLowerCase();if(h==='stay.pposi.kr')return'direct';if(h.indexOf('naver')>=0)return'naver';if(h.indexOf('google')>=0)return'google';if(h.indexOf('instagram')>=0)return'insta';if(h.indexOf('kakao')>=0)return'kakao';return'etc'})()}catch(e){s='etc'}if(['app','naver','google','insta','kakao','direct','etc'].indexOf(s)<0)s='etc';fetch('https://t.pposi.kr/api/hit/stay?s='+s+'&p=__PAGE__',{method:'POST',mode:'no-cors',keepalive:true,referrerPolicy:'strict-origin-when-cross-origin'}).catch(function(){})}catch(e){}})();</script>"
+
+
+def hit_js(page):
+    """방문 세는 스크립트. page 는 첫 화면 home, 숙소 상세 hotel (보내는 출처 s 는 브라우저에서 7가지 중 한 낱말로 정한다)."""
+    if page not in ("home", "hotel"):
+        raise ValueError(page)
+    return HIT_JS.replace("__PAGE__", page)
 
 
 def page_link(path):
@@ -443,7 +450,7 @@ if(qw > 0) ws.value = Math.min(Math.max(qw, 1), 45); else if(saved) ws.value = s
 if(qh > 0) hs.value = Math.min(Math.max(qh, 10), 80); else if(saved) hs.value = saved.h;
 apply();
 </script>
-{HIT_JS}
+{hit_js('home')}
 </body>
 </html>
 """
@@ -578,7 +585,7 @@ if(dog){{
   box.innerHTML = `우리 아이 ${{dog.w}}kg · ${{dog.h}}cm 기준: ${{r.text}} <a href="{e(back)}">크기 바꾸기</a>`;
 }}
 </script>
-{HIT_JS}
+{hit_js('hotel')}
 </body>
 </html>
 """
