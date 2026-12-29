@@ -25,6 +25,9 @@ PREVIEW = "--preview" in sys.argv
 
 # 방문 신호: stay.pposi.kr 에서 열렸을 때만, 같은 창에서 한 번만 t.pposi.kr 로 보낸다 (본문·쿠키·직접 만든 헤더 없음).
 # f-string 이 아닌 보통 문자열이라 중괄호를 겹치지 않는다. 페이지마다 </body> 바로 앞에 {hit_js('home')} / {hit_js('hotel')} 로 넣는다.
+# 네이버 여행 커넥트가 정해 준 문구를 그대로 쓴다 ("포스팅"만 "페이지"로).
+AD_TEXT = "이 페이지는 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다."
+
 HIT_JS = "<script>(function(){try{if(location.hostname!=='stay.pposi.kr')return;try{if(sessionStorage.getItem('ph'))return;sessionStorage.setItem('ph','1')}catch(e){}var s='etc';try{s=(function(){var q=new URLSearchParams(location.search),u=(q.get('utm_source')||'').trim().toLowerCase();if(q.get('w')||u==='app')return'app';if(u){if(u==='naver')return'naver';if(u==='google')return'google';if(u==='instagram'||u==='insta')return'insta';if(u==='kakao')return'kakao';return'etc'}var a=navigator.userAgent||'';if(/KAKAOTALK/i.test(a))return'kakao';if(/Instagram/i.test(a))return'insta';if(/NAVER\\(inapp/i.test(a))return'naver';var r=document.referrer||'';if(!r)return'direct';var h=new URL(r).hostname.toLowerCase();if(h==='stay.pposi.kr')return'direct';if(h.indexOf('naver')>=0)return'naver';if(h.indexOf('google')>=0)return'google';if(h.indexOf('instagram')>=0)return'insta';if(h.indexOf('kakao')>=0)return'kakao';return'etc'})()}catch(e){s='etc'}if(['app','naver','google','insta','kakao','direct','etc'].indexOf(s)<0)s='etc';fetch('https://t.pposi.kr/api/hit/stay?s='+s+'&p=__PAGE__',{method:'POST',mode:'no-cors',keepalive:true,referrerPolicy:'strict-origin-when-cross-origin'}).catch(function(){})}catch(e){}})();</script>"
 
 
@@ -228,6 +231,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .lbl{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:12px}
 .cta{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:700;padding:10px 20px;border:1.5px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none}
 .cta:hover{background:var(--ink);color:var(--card)}
+.book{display:block;margin-top:16px;padding:14px 18px;border-radius:4px;background:var(--sage);color:#fff;font-size:15.5px;font-weight:800;text-align:center;text-decoration:none}
+.book:hover{filter:brightness(1.08)}
+.ad{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.adbar{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 12px;margin-bottom:12px;line-height:1.5}
 .src{font-size:12px;color:var(--muted);margin-top:12px}
 
 @media(prefers-color-scheme:dark){
@@ -505,6 +512,14 @@ def detail(h, stamp):
     cta = (f'<a class="cta" href="{e(src)}" target="_blank" rel="noopener nofollow">호텔 공식 안내 보기</a>'
            if src else "")
 
+    # 네이버 여행 커넥트 예약 링크 (hotels.json 의 booking_url). 수수료 고지는 버튼 바로 아래 글자로 둔다.
+    bu = str(h.get("booking_url") or "").strip()
+    book = ""
+    if bu.startswith("https://"):
+        book = (f'<a class="book" href="{e(bu)}" target="_blank" rel="sponsored noopener nofollow">네이버에서 최저가 비교하기</a>'
+                )
+    adbar = f'<p class="adbar">{AD_TEXT}</p>' if book else ""
+
     desc = f'{name} 반려견 동반 규정: {limit_line(h)}, 추가 요금 {f["fee"] or "확인 필요"}. 장단점과 준비물을 정리했어요.'
     ld = json_ld({
         "@context": "https://schema.org", "@type": "Hotel", "name": name,
@@ -530,6 +545,7 @@ def detail(h, stamp):
 </head>
 <body>
 <div class="wrap">
+{adbar}
 <a class="back" href="{e(back)}">← 뽀시로그 스테이 숙소 목록</a>
 
 {gal}
@@ -539,6 +555,7 @@ def detail(h, stamp):
   <h1>{e(name)}</h1>
   <p class="limit">{e(limit_line(h))}</p>
   <p class="mine" id="mine" hidden></p>
+  {book}
 </header>
 {pc}
 {slots[0]}
@@ -568,6 +585,7 @@ def detail(h, stamp):
 <section class="sec">
   <h2>예약 전에</h2>
   <p class="note">반려동물 규정은 호텔이 예고 없이 바꿉니다. 예약 전에 호텔에 한 번 더 확인해 주세요.</p>
+  {book}
   {cta}
   <p class="src">출처: {src_html}{checked}</p>
 </section>
