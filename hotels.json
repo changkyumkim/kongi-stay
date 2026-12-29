@@ -1071,6 +1071,56 @@
         "마릿수 안내가 사이트마다 달라요",
         "펫 객실 밖에 데려가면 30만원을 내야 해요"
       ]
+    },
+    {
+      "slug": "theweekand-resort-eurwangni",
+      "name": "더위크앤리조트",
+      "region": "인천",
+      "city": "을왕리",
+      "old_id": null,
+      "max_weight_kg": 20,
+      "max_height_cm": null,
+      "max_pets": 3,
+      "extra_fee_krw": 22000,
+      "fee_unit": "추가 1마리당",
+      "deposit_krw": null,
+      "vaccine_proof": true,
+      "common_area_ok": false,
+      "advance_days": null,
+      "breed_blocked": null,
+      "amenity": "방석 (2026년 9월 직접 묵었을 때 기준)",
+      "facility": "테라스동 펫룸 (Terrace PET, 57㎡) · 펫파크",
+      "tip": "짐이 많거나 아이를 안고 가신다면 체크인할 때 엘리베이터로 가는 길을 먼저 물어보세요. 공식 안내에는 메인동 2층에서 밖으로 이어진다고 나와 있습니다.",
+      "note": "반려견은 테라스동 펫룸에서만 함께 묵을 수 있습니다. 기본 1마리이고 최대 3마리까지 되며, 2번째 아이부터 1마리당 22,000원이 붙습니다.\n\n몸무게는 공식 객실 소개에는 1마리당 20kg, 유의사항에는 모두 합쳐 20kg이라고 서로 다르게 적혀 있어서, 더 엄격한 「합쳐서 20kg」으로 적었습니다. 여러 마리나 큰 아이와 가신다면 리조트에 먼저 물어보세요.\n\n반려동물 건강수첩과 광견병 예방접종 확인서를 꼭 챙겨야 합니다. 강아지 말고 다른 반려동물은 함께 묵을 수 없습니다.\n\n2026년 9월에 직접 묵었을 때는 편의점에 아이를 안고도 들어갈 수 없었습니다.",
+      "source_url": "https://theweekandresort.com/rooms",
+      "checked_on": "2026-12-29",
+      "photos": [
+        {
+          "src": "img/theweekand-resort-eurwangni/1.jpg",
+          "alt": "초가을 노을 지는 모래사장에서 두 팔 벌린 보호자에게 뛰어가는 콩이와 가방을 멘 보호자",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/theweekand-resort-eurwangni/2.jpg",
+          "alt": "펫파크 잔디밭에서 밧줄 터널을 빠져나오며 보호자가 내민 간식으로 다가가는 콩이",
+          "credit": "AI로 만든 그림"
+        },
+        {
+          "src": "img/theweekand-resort-eurwangni/3.jpg",
+          "alt": "바다가 보이는 밤 객실 침대에서 이불 속에 쏙 들어가 잠든 콩이를 쓰다듬는 두 보호자",
+          "credit": "AI로 만든 그림"
+        }
+      ],
+      "pros": [
+        "을왕리 바다와 노을이 가까워요",
+        "최대 3마리까지 함께 묵을 수 있어요",
+        "펫파크가 넓은 편이에요"
+      ],
+      "cons": [
+        "몸무게가 모두 합쳐 20kg까지라 큰 아이는 어려워요",
+        "객실까지 계단으로 안내받을 수 있어요",
+        "편의점은 안고도 못 들어가요"
+      ]
     }
   ]
 }
